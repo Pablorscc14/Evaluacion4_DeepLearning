@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Image Classifier</title>
+
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="logo">AI</div>
+
+            <div>
+                <h1>AI Image Classifier</h1>
+                <p>MobileNetV2 · ONNX Runtime</p>
+            </div>
+        </div>
+
+        <div id="serverStatus" class="status">
+            Verificando servidor...
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <span class="tag">DEEP LEARNING</span>
+
+            <h2>Clasificación inteligente de imágenes</h2>
+
+            <p>
+                Carga una imagen y descubre a qué categoría
+                pertenece mediante nuestro modelo de
+                inteligencia artificial.
+            </p>
+        </section>
+
+        <div class="dashboard">
+
+            <section class="card">
+
+                <h3>Cargar imagen</h3>
+
+                <p class="description">
+                    Selecciona una imagen JPG o PNG.
+                    Tamaño máximo: 5 MB.
+                </p>
+
+                <div id="dropArea" class="drop-area">
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/jpeg,image/png"
+                        hidden
+                    >
+
+                    <div id="uploadMessage">
+
+                        <div class="upload-icon">↑</div>
+
+                        <p>Arrastra una imagen aquí</p>
+
+                        <span>o selecciona un archivo</span>
+
+                        <button
+                            type="button"
+                            id="selectButton"
+                            class="secondary-button"
+                        >
+                            Seleccionar imagen
+                        </button>
+
+                    </div>
+
+                    <img
+                        id="preview"
+                        alt="Vista previa de la imagen"
+                        hidden
+                    >
+
+                </div>
+
+                <p id="fileName" class="file-name"></p>
+
+                <button
+                    id="predictButton"
+                    class="primary-button"
+                    disabled
+                >
+                    Clasificar imagen
+                </button>
+
+                <button
+                    id="clearButton"
+                    class="clear-button"
+                >
+                    Limpiar imagen
+                </button>
+
+                <div id="errorMessage"
+                     class="error-message"
+                     role="alert"
+                     hidden>
+                </div>
+
+            </section>
+
+            <section class="card">
+
+                <h3>Resultado de clasificación</h3>
+
+                <div id="emptyResult" class="empty-result">
+
+                    <div class="result-icon">AI</div>
+
+                    <p>Aún no se ha realizado una predicción.</p>
+
+                    <span>
+                        Carga una imagen para comenzar.
+                    </span>
+
+                </div>
+
+                <div id="resultContent"
+                     aria-live="polite"
+                     hidden>
+
+                    <span class="result-label">
+                        CLASE PREDICHA
+                    </span>
+
+                    <h2 id="predictedClass"
+                        class="predicted-class">
+                    </h2>
+
+                    <div class="confidence-header">
+
+                        <span>Confianza del modelo</span>
+
+                        <strong id="confidenceValue">
+                            0 %
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-bar">
+                        <div id="confidenceBar"></div>
+                    </div>
+
+                    <div class="metrics">
+
+                        <div class="metric">
+                            <span>Tiempo de inferencia</span>
+
+                            <strong id="latencyValue">
+                                --
+                            </strong>
+                        </div>
+
+                        <div class="metric">
+                            <span>Versión del modelo</span>
+
+                            <strong id="modelVersion">
+                                --
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="success-message">
+                        Clasificación completada correctamente.
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <section class="card model-info">
+
+            <h3>Información del modelo</h3>
+
+            <div class="model-grid">
+
+                <div>
+                    <span>Arquitectura</span>
+                    <strong>MobileNetV2</strong>
+                </div>
+
+                <div>
+                    <span>Formato</span>
+                    <strong>ONNX FP32</strong>
+                </div>
+
+                <div>
+                    <span>Exactitud en CIFAR-10</span>
+                    <strong>87,87 %</strong>
+                </div>
+
+                <div>
+                    <span>Tamaño del modelo</span>
+                    <strong>9,13 MiB</strong>
+                </div>
+
+                <div>
+                    <span>Clases disponibles</span>
+                    <strong>10 categorías</strong>
+                </div>
+
+                <div>
+                    <span>Motor de inferencia</span>
+                    <strong>ONNX Runtime CPU</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h3>Categorías disponibles</h3>
+
+            <div class="categories">
+
+                <span>✈️ Avión</span>
+                <span>🚗 Automóvil</span>
+                <span>🐦 Pájaro</span>
+                <span>🐱 Gato</span>
+                <span>🦌 Ciervo</span>
+                <span>🐶 Perro</span>
+                <span>🐸 Rana</span>
+                <span>🐴 Caballo</span>
+                <span>🚢 Barco</span>
+                <span>🚚 Camión</span>
+
+            </div>
+
+            <p class="description">
+                El modelo solo reconoce las categorías
+                pertenecientes al conjunto de datos CIFAR-10.
+                La confianza no garantiza que una predicción
+                sea correcta.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Proyecto Deep Learning | Evaluación 4 | INACAP 2026
+    </footer>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
